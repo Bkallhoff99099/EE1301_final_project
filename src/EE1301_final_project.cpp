@@ -54,12 +54,12 @@ enum programState {
 
 
 programState currState = LOCKED;
-string currPassword = "rgbrgb"; 
-string currGuess = "......";
+String currPassword = "rgbrgb"; 
+String currGuess = "......";
 int currGuessIndex = 0;
 int num_failed_attempts = 0;
 
-bool verifyGuess(string guess); //checks if currentGuess matches the password
+bool verifyGuess(String guess); //checks if currentGuess matches the password
 void changeState(programState newState); //allows for smooth transitions to start/end states
 void modifyGuess(char newChar); //used to add input to current guess
 void resetAlarm();
@@ -99,7 +99,8 @@ void setup() {
   pinMode(speakerPin, OUTPUT);
   strip.begin();
   Particle.variable("verified", password_verified);
-Particle.variable("safeStatus", safeStatus);
+  Particle.variable("safeStatus", safeStatus);
+  Particle.variable("current password", currPassword);
 
 changeState(LOCKED);
 
@@ -142,7 +143,7 @@ void inputHandler(int buttonID){
       }
       break;
       
-    case RESET_PASSWORD_BUTTON_ID: //reset password button
+    case RESET_PASSWORD_BUTTON_ID: //start password reset button in PassWordReset.html
       if (currState == LOCKED) {
         changeState(SET_PASSWORD);
       }
@@ -180,7 +181,7 @@ void changeState(programState newState){
   safeStatus = static_cast<int>(newState);
 }
 
-bool verifyGuess(string guess){
+bool verifyGuess(String guess){
   for(int i = 0; i < 6; i++){
     if(guess[i] != currPassword[i])
         return false;
@@ -189,7 +190,8 @@ bool verifyGuess(string guess){
 }
 
 void modifyGuess(char newChar){
-  currGuess[currGuessIndex] = newChar;
+  //currGuess[currGuessIndex] = newChar;
+  currGuess.setCharAt(currGuessIndex, newChar);
   currGuessIndex++;
   if(currGuessIndex >= 6){
 
