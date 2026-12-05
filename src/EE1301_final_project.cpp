@@ -36,9 +36,11 @@ const int YELLOW_BUTTON_ID = 3;
 const int RESET_PASSWORD_BUTTON_ID = 4;
 const int RESET_ALARM_BUTTON_ID = 5;
 
+
+
 Servo servo; //do not initialize in the setup method
-const int servoClosed = 90;
-const int servoOpen = 0;
+const int servoClosed = 60;
+const int servoOpen = 140;
 
 int pixel_count = 3;
 #define PIXEL_PIN SPI
@@ -362,14 +364,16 @@ void loop() {
 
 
     if (currState == ALARM) {
-        digitalWrite(speakerPin, HIGH); //making the speaker make noise
-        delayMicroseconds(1162); //the delay, changing the pitch
-        digitalWrite(speakerPin, LOW); //alternating high and low for a
+      tone(speakerPin, 1162, 0);
+        // digitalWrite(speakerPin, HIGH); //making the speaker make noise
+        // delayMicroseconds(1162); //the delay, changing the pitch
+        // digitalWrite(speakerPin, LOW); //alternating high and low for a
 
-        delayMicroseconds(1162); //the delay, changing the pitch
+        // delayMicroseconds(1162); //the delay, changing the pitch
       }
     else {
-      digitalWrite(speakerPin, LOW); 
+      //digitalWrite(speakerPin, LOW); 
+      noTone(speakerPin);
     }
 
     //checks if the alarm needs to flash
