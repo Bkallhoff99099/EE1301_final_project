@@ -36,9 +36,11 @@ const int YELLOW_BUTTON_ID = 3;
 const int RESET_PASSWORD_BUTTON_ID = 4;
 const int RESET_ALARM_BUTTON_ID = 5;
 
+
+
 Servo servo; //do not initialize in the setup method
-const int servoClosed = 90;
-const int servoOpen = 0;
+const int servoClosed = 60;
+const int servoOpen = 140;
 
 int pixel_count = 3;
 #define PIXEL_PIN SPI
@@ -54,12 +56,12 @@ enum programState {
 
 
 programState currState = LOCKED;
-string currPassword = "rgbrgb"; 
-string currGuess = "......";
+String currPassword = "rgbrgb"; 
+String currGuess = "......";
 int currGuessIndex = 0;
 int num_failed_attempts = 0;
 
-bool verifyGuess(string guess); //checks if currentGuess matches the password
+bool verifyGuess(String guess); //checks if currentGuess matches the password
 void changeState(programState newState); //allows for smooth transitions to start/end states
 void modifyGuess(char newChar); //used to add input to current guess
 void resetAlarm();
@@ -99,7 +101,8 @@ void setup() {
   pinMode(speakerPin, OUTPUT);
   strip.begin();
   Particle.variable("verified", password_verified);
-Particle.variable("safeStatus", safeStatus);
+  Particle.variable("safeStatus", safeStatus);
+  Particle.variable("current password", currPassword);
 
 changeState(LOCKED);
 
@@ -142,7 +145,7 @@ void inputHandler(int buttonID){
       }
       break;
       
-    case RESET_PASSWORD_BUTTON_ID: //reset password button
+    case RESET_PASSWORD_BUTTON_ID: //start password reset button in PassWordReset.html
       if (currState == LOCKED) {
         changeState(SET_PASSWORD);
       }
@@ -180,7 +183,7 @@ void changeState(programState newState){
   safeStatus = static_cast<int>(newState);
 }
 
-bool verifyGuess(string guess){
+bool verifyGuess(String guess){
   for(int i = 0; i < 6; i++){
     if(guess[i] != currPassword[i])
         return false;
@@ -189,7 +192,8 @@ bool verifyGuess(string guess){
 }
 
 void modifyGuess(char newChar){
-  currGuess[currGuessIndex] = newChar;
+  //currGuess[currGuessIndex] = newChar;
+  currGuess.setCharAt(currGuessIndex, newChar);
   currGuessIndex++;
   if(currGuessIndex >= 6){
 
@@ -362,14 +366,16 @@ void loop() {
 
 
     if (currState == ALARM) {
-        digitalWrite(speakerPin, HIGH); //making the speaker make noise
-        delayMicroseconds(1162); //the delay, changing the pitch
-        digitalWrite(speakerPin, LOW); //alternating high and low for a
+      tone(speakerPin, 1162, 0);
+        // digitalWrite(speakerPin, HIGH); //making the speaker make noise
+        // delayMicroseconds(1162); //the delay, changing the pitch
+        // digitalWrite(speakerPin, LOW); //alternating high and low for a
 
-        delayMicroseconds(1162); //the delay, changing the pitch
+        // delayMicroseconds(1162); //the delay, changing the pitch
       }
     else {
-      digitalWrite(speakerPin, LOW); 
+      //digitalWrite(speakerPin, LOW); 
+      noTone(speakerPin);
     }
 
     //checks if the alarm needs to flash
