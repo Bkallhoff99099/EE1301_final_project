@@ -223,6 +223,7 @@ void modifyGuess(char newChar){
 
         password_verified = false;
         num_failed_attempts++;
+      
 
         Serial.println("Incorrect password");
 
@@ -239,6 +240,7 @@ currGuess = "......";
 void flashAlarmLights() {
 
   //only runs if its in alarm mode
+  
   if (currState != ALARM) {
     return; //if not in alarm mode it quits this if statement
   }
