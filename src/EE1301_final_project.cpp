@@ -161,14 +161,14 @@ void changeState(programState newState){
     password_verified = false;
     servo.attach(servoPin);
     servo.write(servoClosed);
-    delay(700);
+    delay(1000);
     servo.detach(); //necessary to use speaker
   }else if(newState == OPEN){
     password_verified = true;
     num_failed_attempts = 0;
     servo.attach(servoPin);
     servo.write(servoOpen);
-    delay(700);
+    delay(1000);
     servo.detach(); //necessary to use speaker
   }else if(newState == ALARM){
  
